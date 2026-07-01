@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon, arrow %}
+{% block content %}
+
+<article class="wrap" style="padding-top:2.2rem;padding-bottom:3rem">
+  <div class="article">
+    <p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/kennisbank/">Kennisbank</a> &rsaquo; {{ page.short }}</p>
+    <p class="kicker">Kennisbank &middot; nr. {{ '%02d'|format(page.order) }}</p>
+    <h1>{{ page.title }}</h1>
+
+    <div class="prose">
+      {{ page.body|safe }}
+    </div>
+
+    {% if page.denDekker %}
+    <div class="refer" style="margin-top:2rem">
+      <div class="rtxt">
+        <span class="eyebrow">Werk laten uitvoeren</span>
+        <h3>Dit onderdeel laten aanpakken</h3>
+        <p>Voor de uitvoering verwijst het platform naar Den Dekker Dakbedekking, dat de staat van het dak met foto en video vastlegt.</p>
+      </div>
+      <div class="ract">
+        <a class="btn btn-primary" href="{{ page.denDekker.url }}" rel="nofollow">{{ page.denDekker.label }}</a>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if page.related_items %}
+    <div class="related">
+      <h4>Verder in de kennisbank</h4>
+      <ul>
+        {% for r in page.related_items %}
+        <li><a href="{{ r.url }}">{{ r.short }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</article>
+
+{% endblock %}

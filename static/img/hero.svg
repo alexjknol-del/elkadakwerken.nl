@@ -1,0 +1,78 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustratie van daken: een pannendak en een plat bitumen dak met schoorsteen">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef0ec"/>
+      <stop offset="1" stop-color="#e2e5df"/>
+    </linearGradient>
+    <linearGradient id="pan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8542f"/>
+      <stop offset="1" stop-color="#8f3c21"/>
+    </linearGradient>
+    <linearGradient id="bit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c313a"/>
+      <stop offset="1" stop-color="#20242b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="560" height="470" rx="6" fill="url(#sky)"/>
+  <circle cx="452" cy="96" r="46" fill="#f4efe6" opacity=".7"/>
+
+  <!-- plat bitumen dak (rechts, achter) -->
+  <g>
+    <rect x="300" y="250" width="222" height="150" fill="#e9ebe5"/>
+    <rect x="300" y="238" width="222" height="20" fill="url(#bit)"/>
+    <rect x="300" y="238" width="222" height="6" fill="#3a404a"/>
+    <!-- daktrim / opstand -->
+    <rect x="300" y="234" width="222" height="6" fill="#454b55"/>
+    <!-- naden bitumenbanen -->
+    <line x1="356" y1="238" x2="356" y2="258" stroke="#171a20" stroke-width="1" opacity=".5"/>
+    <line x1="412" y1="238" x2="412" y2="258" stroke="#171a20" stroke-width="1" opacity=".5"/>
+    <line x1="468" y1="238" x2="468" y2="258" stroke="#171a20" stroke-width="1" opacity=".5"/>
+    <!-- ramen -->
+    <rect x="326" y="286" width="34" height="44" fill="#cfd4cd"/>
+    <rect x="386" y="286" width="34" height="44" fill="#cfd4cd"/>
+    <rect x="446" y="286" width="34" height="44" fill="#cfd4cd"/>
+    <!-- dakafvoer / hemelwater -->
+    <rect x="512" y="258" width="7" height="130" fill="#9aa19a"/>
+  </g>
+
+  <!-- pannendak huis (links, voor) -->
+  <g>
+    <rect x="60" y="286" width="196" height="130" fill="#f2f3ef"/>
+    <!-- gevel schaduw -->
+    <rect x="60" y="286" width="14" height="130" fill="#e6e8e2"/>
+    <!-- schuin dak -->
+    <path d="M42 190 158 118 274 190 Z" fill="url(#pan)"/>
+    <!-- nokvorst -->
+    <path d="M52 190 158 124 264 190" fill="none" stroke="#7a3319" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="158" cy="122" r="4" fill="#6d2d15"/>
+    <!-- pan-lijnen (ribbels) -->
+    <g stroke="#93401f" stroke-width="1.4" opacity=".55">
+      <path d="M78 190 168 133"/>
+      <path d="M110 190 179 147"/>
+      <path d="M142 190 190 161"/>
+      <path d="M238 190 148 133"/>
+      <path d="M206 190 137 147"/>
+      <path d="M174 190 126 161"/>
+    </g>
+    <!-- horizontale pan-rijen -->
+    <g stroke="#a8492a" stroke-width="1" opacity=".4">
+      <path d="M64 178 252 178"/>
+      <path d="M74 166 242 166"/>
+      <path d="M86 154 230 154"/>
+    </g>
+    <!-- dakgoot -->
+    <rect x="42" y="190" width="232" height="8" fill="#b8bcb4"/>
+    <!-- schoorsteen -->
+    <rect x="196" y="130" width="30" height="46" fill="#6b7178"/>
+    <rect x="192" y="124" width="38" height="9" fill="#565c63"/>
+    <!-- ramen + deur -->
+    <rect x="90" y="318" width="38" height="48" fill="#cbd0c9"/>
+    <rect x="150" y="318" width="38" height="48" fill="#cbd0c9"/>
+    <rect x="204" y="332" width="34" height="84" fill="#414751"/>
+  </g>
+
+  <!-- grondlijn -->
+  <rect x="0" y="416" width="560" height="54" fill="#d7dbd3"/>
+  <rect x="0" y="414" width="560" height="3" fill="#c7ccc3"/>
+</svg>

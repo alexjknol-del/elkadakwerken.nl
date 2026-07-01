@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Nieuws</span>
+      <h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem)">Achtergrond en actualiteit over daken</h1>
+      <p class="lead">Artikelen over ontwikkelingen, veelvoorkomende dakvraagstukken en de keuzes die daarbij horen.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:1.5rem">
+  <div class="wrap">
+    <div class="news-grid">
+      {% for n in news_all %}
+      <a class="news-card" href="{{ n.url }}">
+        <time datetime="{{ n.date }}">{{ n.date_nl }}</time>
+        <h3>{{ n.title }}</h3>
+        <p>{{ n.summary }}</p>
+        <span class="go">Verder lezen &rsaquo;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

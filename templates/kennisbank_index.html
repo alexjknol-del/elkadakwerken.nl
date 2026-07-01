@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon, arrow, ridge %}
+{% block content %}
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Kennisbank</span>
+      <h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem)">Uitleg over daken en dakbedekking</h1>
+      <p class="lead">De onderdelen van een dak, elk in een eigen artikel. Van de bedekking en de isolatie tot de aansluitingen waar lekkage doorgaans begint.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:1.5rem">
+  <div class="wrap">
+    <div class="kb-grid">
+      {% for k in kb_all %}
+      <a class="kb-card" href="{{ k.url }}">
+        <div class="top">
+          <span class="ic">{{ icon(k.icon) }}</span>
+          <span class="kb-num">{{ '%02d'|format(k.order) }}</span>
+        </div>
+        <h3>{{ k.short }}</h3>
+        <p>{{ k.summary }}</p>
+        <span class="go">Lezen &rsaquo;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

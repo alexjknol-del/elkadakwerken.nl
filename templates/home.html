@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon, arrow, play, ridge %}
+{% block content %}
+
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Informatieplatform over dakwerken</span>
+      <h1>Alles over het dak boven het hoofd</h1>
+      <p class="lead">Begrijpelijke uitleg over dakbedekking, isolatie, lekkage en onderhoud. Van bitumen en dakpannen tot de nokvorst en de goot: hoe een dak werkt en waar het misgaat.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-arrow" href="/kennisbank/">Naar de kennisbank {{ arrow() }}</a>
+        <a class="btn btn-ghost" href="/nieuws/">Lees het nieuws</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="/img/hero.svg" alt="Illustratie van een pannendak en een plat bitumen dak met schoorsteen" width="560" height="470">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Kennisbank</span>
+      <h2>De onderdelen van het dak, uitgelegd</h2>
+      <p class="muted">Tien onderwerpen die samen het hele dak beslaan. Elk artikel legt uit hoe het werkt, waar slijtage begint en wat onderhoud oplevert.</p>
+    </div>
+    <div class="kb-grid reveal">
+      {% for k in kb_home %}
+      <a class="kb-card" href="{{ k.url }}">
+        <div class="top">
+          <span class="ic">{{ icon(k.icon) }}</span>
+          <span class="kb-num">{{ '%02d'|format(k.order) }}</span>
+        </div>
+        <h3>{{ k.short }}</h3>
+        <p>{{ k.summary }}</p>
+        <span class="go">Lezen &rsaquo;</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p style="margin-top:1.3rem"><a class="btn btn-ghost btn-arrow" href="/kennisbank/">Alle onderwerpen {{ arrow() }}</a></p>
+  </div>
+</section>
+
+{{ ridge() }}
+
+<section>
+  <div class="wrap">
+    <div class="video-block reveal">
+      <div class="video-inner">
+        <div class="video-text">
+          <span class="eyebrow">Uit de praktijk</span>
+          <h2>Isolatie en wit bitumen op een bedrijfsdak</h2>
+          <p>Een goed geïsoleerd dak met een lichte, reflecterende bedekking blijft koeler, verlaagt de energiekosten en gaat langer mee. Deze video toont hoe zo'n dak wordt opgebouwd bij een bedrijfspand in Utrecht.</p>
+          <p style="margin:0"><a href="/kennisbank/dakisolatie/" style="color:#e0a487">Meer over dakisolatie &rsaquo;</a></p>
+        </div>
+        <button class="vframe" data-id="pJVORnx1e8s" aria-label="Video afspelen: dakisolatie en wit bitumen dak in Utrecht">
+          <span class="play">{{ play() }}</span>
+          <span class="vlabel">Dakisolatie en witte bitumen dakbedekking, Utrecht</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>20-30 jaar</b><span>gemiddelde levensduur van een bitumen dak</span></div>
+      <div class="stat"><b>2x per jaar</b><span>controle die de meeste schade voorkomt</span></div>
+      <div class="stat"><b>Hoogste punt</b><span>de nokvorst, waar lekkage vaak begint</span></div>
+      <div class="stat"><b>Najaar</b><span>hét moment om goten vrij te maken</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nieuws</span>
+      <h2>Recente artikelen</h2>
+    </div>
+    <div class="news-grid reveal">
+      {% for n in news_home %}
+      <a class="news-card" href="{{ n.url }}">
+        <time datetime="{{ n.date }}">{{ n.date_nl }}</time>
+        <h3>{{ n.title }}</h3>
+        <p>{{ n.summary }}</p>
+        <span class="go">Verder lezen &rsaquo;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="refer reveal">
+      <div class="rtxt">
+        <span class="eyebrow">Werk laten uitvoeren</span>
+        <h3>Van informatie naar een vakman</h3>
+        <p>elkadakwerken.nl legt uit hoe daken werken. Voor een inspectie, reparatie of renovatie verwijst het platform naar Den Dekker Dakbedekking, een landelijk werkend vakbedrijf voor platte en schuine daken.</p>
+      </div>
+      <div class="ract">
+        <a class="btn btn-primary" href="https://www.dendekker-dakbedekking.nl/" rel="nofollow">Den Dekker Dakbedekking</a>
+        <a class="btn btn-ghost" href="/over/">Over dit platform</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

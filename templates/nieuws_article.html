@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<article class="wrap" style="padding-top:2.2rem;padding-bottom:3rem">
+  <div class="article">
+    <p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/nieuws/">Nieuws</a></p>
+    <p class="kicker">Nieuws</p>
+    <h1>{{ page.title }}</h1>
+    <time datetime="{{ page.date }}">{{ page.date_nl }}</time>
+
+    <div class="prose">
+      {{ page.body|safe }}
+    </div>
+
+    {% if page.related_kb_items %}
+    <div class="related">
+      <h4>Meer weten in de kennisbank</h4>
+      <ul>
+        {% for r in page.related_kb_items %}
+        <li><a href="{{ r.url }}">{{ r.short }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</article>
+
+{% endblock %}
